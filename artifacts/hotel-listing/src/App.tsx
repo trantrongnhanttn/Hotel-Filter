@@ -7,6 +7,7 @@ import {
   Search,
   Filter,
   ChevronRight,
+  ArrowRight,
   Building,
   X
 } from 'lucide-react';
@@ -541,37 +542,47 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="group bg-card rounded-2xl border shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col"
+                    className="group bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
                   >
-                    {/* Image with overlay */}
-                    <div className="relative h-64 overflow-hidden flex-shrink-0">
-                      <img 
-                        src={hotel.image} 
-                        alt={hotel.name} 
+                    {/* Image with all overlays */}
+                    <div className="relative h-64 overflow-hidden">
+                      <img
+                        src={hotel.image}
+                        alt={hotel.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      {/* Gradient overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-                      {/* Name & address on image */}
-                      <div className="absolute bottom-0 left-0 right-0 p-4">
-                        <h3 className="text-base font-bold text-white leading-tight mb-1 line-clamp-1 drop-shadow">
-                          {hotel.name}
-                        </h3>
-                        <div className="flex items-center gap-1.5 text-white/80 text-xs">
-                          <MapPin className="w-3.5 h-3.5 shrink-0" />
-                          <span className="line-clamp-1">{hotel.address}, {hotel.district}</span>
+                      {/* Gradient — stronger at bottom */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+
+                      {/* Star rating — top right pill */}
+                      <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
+                        <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
+                        <span>{hotel.rating}</span>
+                      </div>
+
+                      {/* Name, address, bottom row — on image */}
+                      <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
+                        <div className="min-w-0">
+                          <h3 className="text-base font-bold text-white leading-snug mb-1 line-clamp-1">
+                            {hotel.name}
+                          </h3>
+                          <div className="flex items-center gap-1 text-white/75 text-xs">
+                            <MapPin className="w-3 h-3 shrink-0" />
+                            <span className="truncate">{hotel.address}, {hotel.district}</span>
+                          </div>
                         </div>
+
+                        {/* Arrow icon button */}
+                        <button className="shrink-0 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-lg translate-y-1 group-hover:translate-y-0 opacity-90 group-hover:opacity-100 transition-all duration-300">
+                          <ArrowRight className="w-4 h-4 text-primary-foreground" />
+                        </button>
                       </div>
                     </div>
 
-                    {/* Bottom bar */}
-                    <div className="px-4 py-3 flex items-center justify-between gap-3">
-                      <span className="flex items-center text-xs text-muted-foreground gap-1.5">
-                        <Eye className="w-3.5 h-3.5" /> {hotel.viewCount.toLocaleString()}
-                      </span>
-                      <Button size="sm" className="rounded-lg font-medium text-sm px-4" variant="default">
-                        Xem chi tiết
-                      </Button>
+                    {/* Compact footer */}
+                    <div className="px-4 py-2.5 flex items-center gap-1.5 text-xs text-muted-foreground bg-card">
+                      <Eye className="w-3.5 h-3.5" />
+                      <span>{hotel.viewCount.toLocaleString()} lượt xem</span>
                     </div>
                   </motion.div>
                 ))
