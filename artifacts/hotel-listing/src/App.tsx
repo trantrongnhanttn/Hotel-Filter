@@ -554,33 +554,31 @@ export default function App() {
                       {/* Gradient top + bottom */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30" />
 
-                      {/* Top row: view count left — stars right */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                        {/* View count */}
+                      {/* Top row: view count left only */}
+                      <div className="absolute top-3 left-3">
                         <div className="flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white/90 text-xs px-2.5 py-1 rounded-full">
                           <Eye className="w-3 h-3" />
                           <span>{hotel.viewCount.toLocaleString()}</span>
                         </div>
-                        {/* Stars */}
-                        <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                          {Array.from({ length: 5 }).map((_, i) => (
-                            <Star
-                              key={i}
-                              className={`w-3 h-3 ${i < Math.round(hotel.rating) ? 'fill-yellow-400 text-yellow-400' : 'fill-white/20 text-white/20'}`}
-                            />
-                          ))}
-                        </div>
                       </div>
 
-                      {/* Bottom: name, address + arrow button */}
+                      {/* Bottom: name, address, stars + arrow button */}
                       <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
                         <div className="min-w-0">
                           <h3 className="text-base font-bold text-white leading-snug mb-1 line-clamp-1">
                             {hotel.name}
                           </h3>
-                          <div className="flex items-center gap-1 text-white/75 text-xs">
+                          <div className="flex items-center gap-1 text-white/75 text-xs mb-1.5">
                             <MapPin className="w-3 h-3 shrink-0" />
                             <span className="truncate">{hotel.address}, {hotel.district}</span>
+                          </div>
+                          <div className="flex items-center gap-0.5">
+                            {Array.from({ length: 5 }).map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`w-3.5 h-3.5 ${i < Math.round(hotel.rating) ? 'fill-yellow-400 text-yellow-400' : 'fill-white/25 text-white/25'}`}
+                              />
+                            ))}
                           </div>
                         </div>
                         {/* Arrow icon button */}
