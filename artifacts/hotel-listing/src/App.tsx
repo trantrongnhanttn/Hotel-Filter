@@ -1,22 +1,13 @@
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
   Star,
   Eye,
-  Heart,
   Search,
   Filter,
   ChevronRight,
-  ChevronDown,
   Building,
-  Wifi,
-  Coffee,
-  Car,
-  Dumbbell,
-  Waves,
-  GlassWater,
-  Plane,
   X
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -217,8 +208,6 @@ export default function App() {
   const [priceRange, setPriceRange] = useState<[number, number]>([200000, 5000000]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
   const [selectedRoomTypes, setSelectedRoomTypes] = useState<string[]>([]);
-  const [favorites, setFavorites] = useState<Set<string>>(new Set());
-
   const handleToggleDistrict = (district: string) => {
     setSelectedDistricts(prev => 
       prev.includes(district) ? prev.filter(d => d !== district) : [...prev, district]
@@ -241,17 +230,6 @@ export default function App() {
     setSelectedRoomTypes(prev => 
       prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
     );
-  };
-
-  const handleToggleFavorite = (e: React.MouseEvent, id: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setFavorites(prev => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
   };
 
   const clearFilter = (type: string, value: string | number) => {
@@ -571,24 +549,6 @@ export default function App() {
                         alt={hotel.name} 
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute top-3 left-3 flex gap-2">
-                        <Badge className="bg-primary/90 hover:bg-primary text-white backdrop-blur-sm border-none">
-                          LƯU TRÚ / KHÁCH SẠN
-                        </Badge>
-                      </div>
-                      <button 
-                        onClick={(e) => handleToggleFavorite(e, hotel.id)}
-                        className="absolute top-3 right-3 p-2 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-md transition-colors"
-                      >
-                        <Heart className={`w-5 h-5 ${favorites.has(hotel.id) ? 'fill-red-500 text-red-500' : 'text-white'}`} />
-                      </button>
-                      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-4 pt-12">
-                        <div className="flex items-center gap-1 text-white font-medium">
-                          <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />
-                          <span>{hotel.rating}</span>
-                          <span className="text-white/80 text-sm ml-1">({hotel.reviews} đánh giá)</span>
-                        </div>
-                      </div>
                     </div>
                     
                     <div className="p-5 flex flex-col flex-1">
@@ -601,29 +561,10 @@ export default function App() {
                         <span className="line-clamp-2">{hotel.address}</span>
                       </div>
 
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {hotel.amenities.slice(0, 3).map(amenity => (
-                          <Badge key={amenity} variant="secondary" className="bg-muted text-xs font-normal text-muted-foreground">
-                            {amenity}
-                          </Badge>
-                        ))}
-                        {hotel.amenities.length > 3 && (
-                          <Badge variant="secondary" className="bg-muted text-xs font-normal text-muted-foreground">
-                            +{hotel.amenities.length - 3}
-                          </Badge>
-                        )}
-                      </div>
-
-                      <div className="mt-auto pt-4 border-t flex items-center justify-between">
-                        <div className="flex flex-col">
-                          <span className="text-xs text-muted-foreground">Chỉ từ</span>
-                          <span className="text-lg font-bold text-primary">{formatPrice(hotel.price)}</span>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <span className="flex items-center text-xs text-muted-foreground gap-1">
-                            <Eye className="w-4 h-4" /> {hotel.viewCount}
-                          </span>
-                        </div>
+                      <div className="mt-auto pt-3 border-t flex items-center justify-end">
+                        <span className="flex items-center text-xs text-muted-foreground gap-1">
+                          <Eye className="w-4 h-4" /> {hotel.viewCount}
+                        </span>
                       </div>
                       
                       <Button className="w-full mt-4 rounded-xl font-medium" variant="default">
