@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react';
+import { Switch, Route, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   MapPin,
@@ -11,6 +12,7 @@ import {
   Building,
   X
 } from 'lucide-react';
+import HotelDetail from '@/pages/HotelDetail';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -201,7 +203,8 @@ const ROOM_TYPES = ["Phòng đơn", "Phòng đôi", "Suite", "Căn hộ"];
 
 type SortOption = "Mới nhất" | "Phổ biến nhất" | "Cũ nhất" | "Tên A-Z";
 
-export default function App() {
+function HotelListing() {
+  const [, setLocation] = useLocation();
   const [searchQuery, setSearchQuery] = useState("");
   const [sortOption, setSortOption] = useState<SortOption>("Phổ biến nhất");
   const [selectedDistricts, setSelectedDistricts] = useState<string[]>([]);
@@ -543,6 +546,7 @@ export default function App() {
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
                     className="group bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
+                    onClick={() => setLocation(`/hotel/${hotel.id}`)}
                   >
                     {/* Image with all overlays */}
                     <div className="relative h-64 overflow-hidden">
@@ -603,5 +607,14 @@ export default function App() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <Switch>
+      <Route path="/hotel/:id" component={HotelDetail} />
+      <Route component={HotelListing} />
+    </Switch>
   );
 }
