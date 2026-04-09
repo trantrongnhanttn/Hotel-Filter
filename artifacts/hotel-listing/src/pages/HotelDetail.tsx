@@ -5,7 +5,8 @@ import {
   MapPin, Star, Eye, Phone, ArrowLeft, ChevronRight, ChevronLeft,
   Wifi, Waves, UtensilsCrossed, ParkingCircle, Dumbbell,
   Sparkles, GlassWater, PlaneTakeoff, Clock, Calendar,
-  Building2, Grid2x2, Share2, CheckCircle2, Info, Navigation, ArrowRight
+  Building2, Grid2x2, Share2, CheckCircle2, Info, Navigation, ArrowRight,
+  ExternalLink, ThumbsUp, User
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -59,6 +60,103 @@ const nearbyHotels = [
   { id: "h2",  name: "Lotus Rock Hotel",          stars: 4, image: "https://picsum.photos/seed/hotel2/600/400",  district: "Hải Châu",      address: "50 Bạch Đằng",            viewCount: 2150 },
   { id: "h12", name: "Almanity Hoi An (Da Nang)", stars: 4, image: "https://picsum.photos/seed/hotel12/600/400", district: "Hải Châu",     address: "Nguyễn Chí Thanh",        viewCount: 3890 },
 ];
+
+const otaPlatforms = [
+  {
+    name: "Agoda",
+    tagline: "Giá tốt nhất đảm bảo",
+    badge: "Phổ biến",
+    url: "https://www.agoda.com",
+    bg: "bg-[#5b2d8e]",
+    badgeBg: "bg-yellow-400 text-yellow-900",
+  },
+  {
+    name: "Booking.com",
+    tagline: "Đặt phòng linh hoạt, hủy miễn phí",
+    badge: "Genius deal",
+    url: "https://www.booking.com",
+    bg: "bg-[#003580]",
+    badgeBg: "bg-blue-200 text-blue-800",
+  },
+  {
+    name: "TripAdvisor",
+    tagline: "So sánh giá từ nhiều trang",
+    badge: "Travellers' Choice",
+    url: "https://www.tripadvisor.com",
+    bg: "bg-[#34e0a1]",
+    badgeBg: "bg-green-100 text-green-800",
+  },
+  {
+    name: "Traveloka",
+    tagline: "Combo phòng + vé bay tiết kiệm",
+    badge: "Giảm thêm 10%",
+    url: "https://www.traveloka.com",
+    bg: "bg-[#0064d2]",
+    badgeBg: "bg-sky-100 text-sky-800",
+  },
+  {
+    name: "Expedia",
+    tagline: "Ưu đãi thành viên độc quyền",
+    badge: "Member price",
+    url: "https://www.expedia.com",
+    bg: "bg-[#ffc72c]",
+    badgeBg: "bg-amber-100 text-amber-800",
+  },
+];
+
+const tripAdvisorReviews = {
+  overall: 4.5,
+  totalReviews: 312,
+  breakdown: [
+    { label: "Xuất sắc",  count: 180, pct: 58 },
+    { label: "Rất tốt",   count: 90,  pct: 29 },
+    { label: "Tốt",       count: 28,  pct: 9 },
+    { label: "Tạm được",  count: 10,  pct: 3 },
+    { label: "Kém",       count: 4,   pct: 1 },
+  ],
+  reviews: [
+    {
+      id: 1,
+      author: "Nguyễn Thị Hương",
+      location: "Hà Nội, Việt Nam",
+      date: "Tháng 3, 2025",
+      rating: 5,
+      title: "Trải nghiệm tuyệt vời, nhân viên cực kỳ thân thiện!",
+      body: "Khách sạn sạch sẽ, thoáng mát, vị trí rất thuận tiện. Nhân viên lễ tân nhiệt tình hỗ trợ từ lúc nhận phòng đến trả phòng. Phòng được trang bị đầy đủ tiện nghi, view đẹp. Chắc chắn sẽ quay lại lần sau!",
+      helpful: 24,
+    },
+    {
+      id: 2,
+      author: "Trần Minh Khoa",
+      location: "TP. Hồ Chí Minh, Việt Nam",
+      date: "Tháng 2, 2025",
+      rating: 4,
+      title: "Giá cả hợp lý, vị trí đẹp giữa trung tâm",
+      body: "Giá phòng so với chất lượng là ổn. Vị trí đắc địa, đi bộ ra bờ sông Hàn chỉ 5 phút. Bữa sáng khá đa dạng. Chỉ tiếc là thang máy hơi chậm vào giờ cao điểm buổi sáng.",
+      helpful: 17,
+    },
+    {
+      id: 3,
+      author: "Sarah Johnson",
+      location: "Sydney, Australia",
+      date: "Tháng 1, 2025",
+      rating: 5,
+      title: "Perfect base for exploring Da Nang city",
+      body: "We stayed here for 4 nights and absolutely loved it. The staff were incredibly helpful with restaurant recommendations and booking tours. Room was spotless with a comfortable bed. Highly recommend for anyone visiting Da Nang.",
+      helpful: 31,
+    },
+    {
+      id: 4,
+      author: "Lê Thanh Bình",
+      location: "Đà Nẵng, Việt Nam",
+      date: "Tháng 12, 2024",
+      rating: 4,
+      title: "Phòng rộng rãi, yên tĩnh dù ở trung tâm",
+      body: "Mình người địa phương nhưng đặt phòng này để tổ chức kỷ niệm ngày cưới. Khách sạn set up đúng theo yêu cầu trước, hoa và quà được chuẩn bị chu đáo. Dịch vụ rất chuyên nghiệp.",
+      helpful: 12,
+    },
+  ],
+};
 
 type TabKey = 'overview' | 'amenities' | 'policies';
 
@@ -307,6 +405,173 @@ export default function HotelDetail() {
               </div>
             </div>
           </aside>
+        </div>
+
+        {/* ── OTA BOOKING ── */}
+        <div className="mt-10">
+          <div className="mb-5">
+            <h2 className="text-xl font-bold text-foreground">Đặt phòng qua OTA</h2>
+            <p className="text-sm text-muted-foreground mt-0.5">So sánh giá và đặt phòng trực tiếp qua các nền tảng uy tín</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+            {otaPlatforms.map((ota, i) => (
+              <motion.a
+                key={ota.name}
+                href={ota.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: i * 0.05 }}
+                className="group flex flex-col gap-3 p-4 bg-card border rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+              >
+                {/* Brand header */}
+                <div className={`${ota.bg} rounded-xl px-3 py-2.5 flex items-center justify-between`}>
+                  <span className={`text-sm font-bold ${ota.name === 'Expedia' ? 'text-gray-900' : 'text-white'}`}>
+                    {ota.name}
+                  </span>
+                  <ExternalLink className={`w-3.5 h-3.5 opacity-70 ${ota.name === 'Expedia' ? 'text-gray-700' : 'text-white'}`} />
+                </div>
+                {/* Badge + tagline */}
+                <div className="space-y-1.5">
+                  <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full ${ota.badgeBg}`}>
+                    {ota.badge}
+                  </span>
+                  <p className="text-xs text-muted-foreground leading-snug">{ota.tagline}</p>
+                </div>
+                {/* CTA */}
+                <div className="mt-auto pt-1">
+                  <span className="text-xs font-semibold text-primary group-hover:underline flex items-center gap-1">
+                    Xem giá <ArrowRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </motion.a>
+            ))}
+          </div>
+        </div>
+
+        {/* ── TRIPADVISOR REVIEWS ── */}
+        <div className="mt-10">
+          {/* Header */}
+          <div className="flex items-center justify-between mb-6">
+            <div className="flex items-center gap-3">
+              {/* TripAdvisor owl icon (SVG) */}
+              <div className="w-10 h-10 rounded-xl bg-[#34e0a1] flex items-center justify-center shadow-sm shrink-0">
+                <svg viewBox="0 0 40 40" className="w-6 h-6" fill="none">
+                  <ellipse cx="13" cy="22" rx="6" ry="7" fill="white" />
+                  <ellipse cx="27" cy="22" rx="6" ry="7" fill="white" />
+                  <circle cx="13" cy="22" r="3.5" fill="#34e0a1" />
+                  <circle cx="27" cy="22" r="3.5" fill="#34e0a1" />
+                  <circle cx="13" cy="22" r="1.5" fill="#1a1a1a" />
+                  <circle cx="27" cy="22" r="1.5" fill="#1a1a1a" />
+                  <path d="M7 16 Q13 10 20 13 Q27 10 33 16" stroke="white" strokeWidth="2" strokeLinecap="round" fill="none" />
+                </svg>
+              </div>
+              <div>
+                <h2 className="text-xl font-bold text-foreground">Đánh giá TripAdvisor</h2>
+                <p className="text-sm text-muted-foreground">{tripAdvisorReviews.totalReviews} đánh giá từ du khách thực tế</p>
+              </div>
+            </div>
+            <a
+              href="https://www.tripadvisor.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-xs text-[#00aa6c] font-semibold hover:underline flex items-center gap-1"
+            >
+              Xem tất cả trên TripAdvisor <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Rating summary */}
+            <div className="bg-card border rounded-2xl p-5 shadow-sm">
+              <div className="flex items-center gap-4 mb-5">
+                <div className="text-center">
+                  <div className="text-5xl font-black text-foreground">{tripAdvisorReviews.overall}</div>
+                  <div className="flex items-center justify-center gap-0.5 mt-1">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <div key={i} className={`w-3 h-3 rounded-full ${i < Math.floor(tripAdvisorReviews.overall) ? 'bg-[#00aa6c]' : i < tripAdvisorReviews.overall ? 'bg-[#00aa6c]/50' : 'bg-muted'}`} />
+                    ))}
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-1">trên 5.0</p>
+                </div>
+                <div className="flex-1 space-y-2">
+                  {tripAdvisorReviews.breakdown.map(row => (
+                    <div key={row.label} className="flex items-center gap-2">
+                      <span className="text-xs text-muted-foreground w-16 shrink-0">{row.label}</span>
+                      <div className="flex-1 h-2 bg-muted rounded-full overflow-hidden">
+                        <div
+                          className="h-full bg-[#00aa6c] rounded-full"
+                          style={{ width: `${row.pct}%` }}
+                        />
+                      </div>
+                      <span className="text-xs text-muted-foreground w-6 text-right">{row.count}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <Separator className="mb-4" />
+              <div className="space-y-2">
+                {[
+                  { label: "Vị trí",         score: 5.0 },
+                  { label: "Phòng ốc",        score: 4.5 },
+                  { label: "Dịch vụ",         score: 4.5 },
+                  { label: "Vệ sinh",         score: 4.5 },
+                  { label: "Tỷ lệ giá/chất", score: 4.0 },
+                ].map(item => (
+                  <div key={item.label} className="flex items-center justify-between text-xs">
+                    <span className="text-muted-foreground">{item.label}</span>
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-20 h-1.5 bg-muted rounded-full overflow-hidden">
+                        <div className="h-full bg-[#00aa6c] rounded-full" style={{ width: `${(item.score / 5) * 100}%` }} />
+                      </div>
+                      <span className="font-semibold text-foreground w-5">{item.score}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Review cards */}
+            <div className="lg:col-span-2 space-y-4">
+              {tripAdvisorReviews.reviews.map((review, i) => (
+                <motion.div
+                  key={review.id}
+                  initial={{ opacity: 0, x: 10 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, delay: i * 0.07 }}
+                  className="bg-card border rounded-2xl p-4 shadow-sm"
+                >
+                  <div className="flex items-start gap-3 mb-3">
+                    {/* Avatar */}
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/30 to-primary/60 flex items-center justify-center shrink-0">
+                      <User className="w-4 h-4 text-primary" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-sm font-semibold text-foreground truncate">{review.author}</p>
+                        <span className="text-xs text-muted-foreground shrink-0">{review.date}</span>
+                      </div>
+                      <p className="text-xs text-muted-foreground">{review.location}</p>
+                    </div>
+                  </div>
+                  {/* TripAdvisor circles rating */}
+                  <div className="flex items-center gap-1 mb-2">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <div key={i} className={`w-3 h-3 rounded-full border-2 ${i < review.rating ? 'bg-[#00aa6c] border-[#00aa6c]' : 'border-muted bg-transparent'}`} />
+                    ))}
+                  </div>
+                  <p className="text-sm font-semibold text-foreground mb-1">{review.title}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">{review.body}</p>
+                  {/* Helpful */}
+                  <div className="flex items-center gap-1.5 mt-3 pt-3 border-t">
+                    <ThumbsUp className="w-3.5 h-3.5 text-muted-foreground" />
+                    <span className="text-xs text-muted-foreground">{review.helpful} người thấy hữu ích</span>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
         </div>
 
         {/* ── NEARBY HOTELS CAROUSEL ── */}
