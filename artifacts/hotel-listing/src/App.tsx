@@ -541,33 +541,35 @@ export default function App() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.9 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    className="group bg-card rounded-2xl border shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col h-full"
+                    className="group bg-card rounded-2xl border shadow-sm hover:shadow-xl transition-all overflow-hidden flex flex-col"
                   >
-                    <div className="relative h-56 overflow-hidden">
+                    {/* Image with overlay */}
+                    <div className="relative h-64 overflow-hidden flex-shrink-0">
                       <img 
                         src={hotel.image} 
                         alt={hotel.name} 
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
+                      {/* Gradient overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                      {/* Name & address on image */}
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <h3 className="text-base font-bold text-white leading-tight mb-1 line-clamp-1 drop-shadow">
+                          {hotel.name}
+                        </h3>
+                        <div className="flex items-center gap-1.5 text-white/80 text-xs">
+                          <MapPin className="w-3.5 h-3.5 shrink-0" />
+                          <span className="line-clamp-1">{hotel.address}, {hotel.district}</span>
+                        </div>
+                      </div>
                     </div>
-                    
-                    <div className="p-5 flex flex-col flex-1">
-                      <h3 className="text-lg font-bold text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">
-                        {hotel.name}
-                      </h3>
-                      
-                      <div className="flex items-start gap-2 text-muted-foreground text-sm mb-4">
-                        <MapPin className="w-4 h-4 shrink-0 mt-0.5" />
-                        <span className="line-clamp-2">{hotel.address}</span>
-                      </div>
 
-                      <div className="mt-auto pt-3 border-t flex items-center justify-end">
-                        <span className="flex items-center text-xs text-muted-foreground gap-1">
-                          <Eye className="w-4 h-4" /> {hotel.viewCount}
-                        </span>
-                      </div>
-                      
-                      <Button className="w-full mt-4 rounded-xl font-medium" variant="default">
+                    {/* Bottom bar */}
+                    <div className="px-4 py-3 flex items-center justify-between gap-3">
+                      <span className="flex items-center text-xs text-muted-foreground gap-1.5">
+                        <Eye className="w-3.5 h-3.5" /> {hotel.viewCount.toLocaleString()}
+                      </span>
+                      <Button size="sm" className="rounded-lg font-medium text-sm px-4" variant="default">
                         Xem chi tiết
                       </Button>
                     </div>
