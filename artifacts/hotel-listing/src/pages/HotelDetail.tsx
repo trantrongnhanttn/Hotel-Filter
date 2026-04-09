@@ -65,42 +65,38 @@ const otaPlatforms = [
   {
     name: "Agoda",
     tagline: "Giá tốt nhất đảm bảo",
-    badge: "Phổ biến",
+    badge: "Phổ biến nhất",
+    desc: "Hơn 2 triệu khách sạn trên toàn thế giới với giá cạnh tranh và nhiều ưu đãi độc quyền cho thành viên.",
+    cta: "Xem giá trên Agoda",
     url: "https://www.agoda.com",
-    bg: "bg-[#5b2d8e]",
+    from: "#5b2d8e",
+    to: "#8b5cf6",
     badgeBg: "bg-yellow-400 text-yellow-900",
+    perks: ["Thanh toán linh hoạt", "Giảm giá thêm cho thành viên", "Hủy miễn phí"],
   },
   {
     name: "Booking.com",
-    tagline: "Đặt phòng linh hoạt, hủy miễn phí",
-    badge: "Genius deal",
+    tagline: "Hủy miễn phí, không cần thẻ",
+    badge: "Genius Deal",
+    desc: "Nền tảng đặt phòng lớn nhất thế giới với chính sách hủy phòng linh hoạt và không tính phí đặt cọc.",
+    cta: "Xem giá trên Booking",
     url: "https://www.booking.com",
-    bg: "bg-[#003580]",
-    badgeBg: "bg-blue-200 text-blue-800",
+    from: "#003580",
+    to: "#0057b8",
+    badgeBg: "bg-blue-200 text-blue-900",
+    perks: ["Không phí đặt cọc", "Hủy phòng miễn phí", "Xác nhận tức thì"],
   },
   {
     name: "TripAdvisor",
-    tagline: "So sánh giá từ nhiều trang",
+    tagline: "So sánh giá nhiều trang cùng lúc",
     badge: "Travellers' Choice",
+    desc: "So sánh giá từ hàng chục nền tảng khác nhau để tìm ra mức giá tốt nhất cho chuyến đi của bạn.",
+    cta: "So sánh giá ngay",
     url: "https://www.tripadvisor.com",
-    bg: "bg-[#34e0a1]",
-    badgeBg: "bg-green-100 text-green-800",
-  },
-  {
-    name: "Traveloka",
-    tagline: "Combo phòng + vé bay tiết kiệm",
-    badge: "Giảm thêm 10%",
-    url: "https://www.traveloka.com",
-    bg: "bg-[#0064d2]",
-    badgeBg: "bg-sky-100 text-sky-800",
-  },
-  {
-    name: "Expedia",
-    tagline: "Ưu đãi thành viên độc quyền",
-    badge: "Member price",
-    url: "https://www.expedia.com",
-    bg: "bg-[#ffc72c]",
-    badgeBg: "bg-amber-100 text-amber-800",
+    from: "#00aa6c",
+    to: "#34e0a1",
+    badgeBg: "bg-emerald-100 text-emerald-800",
+    perks: ["So sánh nhiều trang", "Đọc đánh giá thực tế", "Tìm deal tốt nhất"],
   },
 ];
 
@@ -413,37 +409,56 @@ export default function HotelDetail() {
             <h2 className="text-xl font-bold text-foreground">Đặt phòng qua OTA</h2>
             <p className="text-sm text-muted-foreground mt-0.5">So sánh giá và đặt phòng trực tiếp qua các nền tảng uy tín</p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {otaPlatforms.map((ota, i) => (
               <motion.a
                 key={ota.name}
                 href={ota.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: i * 0.05 }}
-                className="group flex flex-col gap-3 p-4 bg-card border rounded-2xl shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5"
+                transition={{ duration: 0.3, delay: i * 0.08 }}
+                className="group relative flex flex-col overflow-hidden rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
               >
-                {/* Brand header */}
-                <div className={`${ota.bg} rounded-xl px-3 py-2.5 flex items-center justify-between`}>
-                  <span className={`text-sm font-bold ${ota.name === 'Expedia' ? 'text-gray-900' : 'text-white'}`}>
-                    {ota.name}
-                  </span>
-                  <ExternalLink className={`w-3.5 h-3.5 opacity-70 ${ota.name === 'Expedia' ? 'text-gray-700' : 'text-white'}`} />
-                </div>
-                {/* Badge + tagline */}
-                <div className="space-y-1.5">
-                  <span className={`inline-block text-xs font-semibold px-2 py-0.5 rounded-full ${ota.badgeBg}`}>
+                {/* Gradient header band */}
+                <div
+                  className="px-5 pt-5 pb-10 relative"
+                  style={{ background: `linear-gradient(135deg, ${ota.from}, ${ota.to})` }}
+                >
+                  {/* Badge top-right */}
+                  <span className={`absolute top-4 right-4 text-[10px] font-bold px-2 py-0.5 rounded-full ${ota.badgeBg}`}>
                     {ota.badge}
                   </span>
-                  <p className="text-xs text-muted-foreground leading-snug">{ota.tagline}</p>
+                  {/* Brand name */}
+                  <p className="text-2xl font-black text-white tracking-tight mb-1">{ota.name}</p>
+                  <p className="text-white/80 text-xs font-medium">{ota.tagline}</p>
                 </div>
-                {/* CTA */}
-                <div className="mt-auto pt-1">
-                  <span className="text-xs font-semibold text-primary group-hover:underline flex items-center gap-1">
-                    Xem giá <ArrowRight className="w-3 h-3" />
-                  </span>
+
+                {/* White content card — pulled up to overlap gradient */}
+                <div className="bg-card border border-t-0 rounded-b-2xl flex-1 flex flex-col px-5 pt-5 pb-5 -mt-5 rounded-t-2xl">
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-4">{ota.desc}</p>
+
+                  {/* Perks */}
+                  <ul className="space-y-1.5 mb-5">
+                    {ota.perks.map(perk => (
+                      <li key={perk} className="flex items-center gap-2 text-xs text-foreground">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" style={{ color: ota.from }} />
+                        {perk}
+                      </li>
+                    ))}
+                  </ul>
+
+                  {/* CTA button */}
+                  <div className="mt-auto">
+                    <div
+                      className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity group-hover:opacity-90"
+                      style={{ background: `linear-gradient(135deg, ${ota.from}, ${ota.to})` }}
+                    >
+                      {ota.cta}
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </div>
+                  </div>
                 </div>
               </motion.a>
             ))}
