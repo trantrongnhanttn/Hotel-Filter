@@ -52,12 +52,12 @@ const hotel = {
 };
 
 const nearbyHotels = [
-  { id: "h7",  name: "Novotel Danang Premier",      stars: 4, image: "https://picsum.photos/seed/hotel7/400/280",  district: "Hải Châu" },
-  { id: "h4",  name: "7S Hotel Thu Bon",            stars: 3, image: "https://picsum.photos/seed/hotel4/400/280",  district: "Hải Châu" },
-  { id: "h5",  name: "Song Thu Hotel",              stars: 3, image: "https://picsum.photos/seed/hotel5/400/280",  district: "Hải Châu" },
-  { id: "h1",  name: "Parosand Da Nang Hotel",      stars: 4, image: "https://picsum.photos/seed/hotel1/400/280",  district: "Sơn Trà" },
-  { id: "h2",  name: "Lotus Rock Hotel",            stars: 4, image: "https://picsum.photos/seed/hotel2/400/280",  district: "Hải Châu" },
-  { id: "h12", name: "Almanity Hoi An (Da Nang)",   stars: 4, image: "https://picsum.photos/seed/hotel12/400/280", district: "Hải Châu" },
+  { id: "h7",  name: "Novotel Danang Premier",    stars: 4, image: "https://picsum.photos/seed/hotel7/600/400",  district: "Hải Châu",      address: "36 Bạch Đằng",            viewCount: 8932 },
+  { id: "h4",  name: "7S Hotel Thu Bon",          stars: 3, image: "https://picsum.photos/seed/hotel4/600/400",  district: "Hải Châu",      address: "8 Lý Thường Kiệt",        viewCount: 1205 },
+  { id: "h5",  name: "Song Thu Hotel",            stars: 3, image: "https://picsum.photos/seed/hotel5/600/400",  district: "Hải Châu",      address: "30 Trần Phú",             viewCount: 1532 },
+  { id: "h1",  name: "Parosand Da Nang Hotel",    stars: 4, image: "https://picsum.photos/seed/hotel1/600/400",  district: "Sơn Trà",       address: "216 Võ Nguyên Giáp",      viewCount: 3421 },
+  { id: "h2",  name: "Lotus Rock Hotel",          stars: 4, image: "https://picsum.photos/seed/hotel2/600/400",  district: "Hải Châu",      address: "50 Bạch Đằng",            viewCount: 2150 },
+  { id: "h12", name: "Almanity Hoi An (Da Nang)", stars: 4, image: "https://picsum.photos/seed/hotel12/600/400", district: "Hải Châu",     address: "Nguyễn Chí Thanh",        viewCount: 3890 },
 ];
 
 type TabKey = 'overview' | 'amenities' | 'policies';
@@ -334,7 +334,7 @@ export default function HotelDetail() {
 
           <div
             ref={carouselRef}
-            className="flex gap-4 overflow-x-auto pb-2 scroll-smooth"
+            className="flex gap-5 overflow-x-auto pb-2 scroll-smooth"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {nearbyHotels.map((h, index) => (
@@ -344,33 +344,45 @@ export default function HotelDetail() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.3, delay: index * 0.06 }}
                 onClick={() => setLocation(`/hotel/${h.id}`)}
-                className="group flex-none w-64 bg-card rounded-2xl overflow-hidden border shadow-sm hover:shadow-lg transition-all duration-300 cursor-pointer"
+                className="group flex-none w-72 bg-card rounded-2xl overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-300 cursor-pointer"
               >
-                <div className="relative h-44 overflow-hidden">
+                <div className="relative h-64 overflow-hidden">
                   <img
                     src={h.image}
                     alt={h.name}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-3">
-                    <p className="text-sm font-bold text-white leading-snug line-clamp-1">{h.name}</p>
-                    <div className="flex items-center gap-1 mt-1">
-                      <MapPin className="w-3 h-3 text-white/70" />
-                      <span className="text-xs text-white/70">{h.district}</span>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30" />
+
+                  {/* View count pill — top left */}
+                  <div className="absolute top-3 left-3">
+                    <div className="flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white/90 text-xs px-2.5 py-1 rounded-full">
+                      <Eye className="w-3 h-3" />
+                      <span>{h.viewCount.toLocaleString()}</span>
                     </div>
                   </div>
-                  <div className="absolute bottom-3 right-3">
-                    <div className="w-7 h-7 rounded-full bg-primary flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition-opacity">
-                      <ArrowRight className="w-3.5 h-3.5 text-white" />
+
+                  {/* Bottom overlay: name, address, stars + arrow */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
+                    <div className="min-w-0">
+                      <h3 className="text-base font-bold text-white leading-snug mb-1 line-clamp-1">{h.name}</h3>
+                      <div className="flex items-center gap-1 text-white/75 text-xs mb-1.5">
+                        <MapPin className="w-3 h-3 shrink-0" />
+                        <span className="truncate">{h.address}, {h.district}</span>
+                      </div>
+                      <div className="flex items-center gap-0.5">
+                        {Array.from({ length: 5 }).map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-3.5 h-3.5 ${i < h.stars ? 'fill-yellow-400 text-yellow-400' : 'fill-white/25 text-white/25'}`}
+                          />
+                        ))}
+                      </div>
                     </div>
+                    <button className="shrink-0 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                      <ArrowRight className="w-4 h-4 text-primary-foreground" />
+                    </button>
                   </div>
-                </div>
-                <div className="px-3 py-2.5 flex items-center gap-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className={`w-3 h-3 ${i < h.stars ? 'fill-yellow-400 text-yellow-400' : 'fill-muted text-muted'}`} />
-                  ))}
-                  <span className="text-xs text-muted-foreground ml-1.5">{h.stars} sao</span>
                 </div>
               </motion.div>
             ))}
