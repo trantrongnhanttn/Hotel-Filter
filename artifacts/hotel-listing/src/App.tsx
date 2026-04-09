@@ -551,16 +551,28 @@ export default function App() {
                         alt={hotel.name}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
-                      {/* Gradient — stronger at bottom */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                      {/* Gradient top + bottom */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-black/30" />
 
-                      {/* Star rating — top right pill */}
-                      <div className="absolute top-3 right-3 flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white text-xs font-semibold px-2.5 py-1 rounded-full">
-                        <Star className="w-3.5 h-3.5 fill-yellow-400 text-yellow-400" />
-                        <span>{hotel.rating}</span>
+                      {/* Top row: view count left — stars right */}
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                        {/* View count */}
+                        <div className="flex items-center gap-1 bg-black/50 backdrop-blur-sm text-white/90 text-xs px-2.5 py-1 rounded-full">
+                          <Eye className="w-3 h-3" />
+                          <span>{hotel.viewCount.toLocaleString()}</span>
+                        </div>
+                        {/* Stars */}
+                        <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-sm px-2.5 py-1 rounded-full">
+                          {Array.from({ length: 5 }).map((_, i) => (
+                            <Star
+                              key={i}
+                              className={`w-3 h-3 ${i < Math.round(hotel.rating) ? 'fill-yellow-400 text-yellow-400' : 'fill-white/20 text-white/20'}`}
+                            />
+                          ))}
+                        </div>
                       </div>
 
-                      {/* Name, address, bottom row — on image */}
+                      {/* Bottom: name, address + arrow button */}
                       <div className="absolute bottom-0 left-0 right-0 p-4 flex items-end justify-between gap-2">
                         <div className="min-w-0">
                           <h3 className="text-base font-bold text-white leading-snug mb-1 line-clamp-1">
@@ -571,18 +583,11 @@ export default function App() {
                             <span className="truncate">{hotel.address}, {hotel.district}</span>
                           </div>
                         </div>
-
                         {/* Arrow icon button */}
-                        <button className="shrink-0 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-lg translate-y-1 group-hover:translate-y-0 opacity-90 group-hover:opacity-100 transition-all duration-300">
+                        <button className="shrink-0 w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-lg opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
                           <ArrowRight className="w-4 h-4 text-primary-foreground" />
                         </button>
                       </div>
-                    </div>
-
-                    {/* Compact footer */}
-                    <div className="px-4 py-2.5 flex items-center gap-1.5 text-xs text-muted-foreground bg-card">
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>{hotel.viewCount.toLocaleString()} lượt xem</span>
                     </div>
                   </motion.div>
                 ))
